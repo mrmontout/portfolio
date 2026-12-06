@@ -19,6 +19,7 @@
   .mobile-toggle { display: flex; align-items: center; justify-content: space-between; gap: .75rem; width: 100%; min-height: 2.85rem; padding: .6rem .8rem; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: .8rem; cursor: pointer; font: inherit; font-weight: 720; text-align: left }
   .format-card .mobile-toggle { border: 0; padding-inline: 0; font-size: 1.19rem; line-height: 1.2 }
   .mobile-toggle .toggle-mark { flex: 0 0 1.4rem; text-align: center; font-size: 1.3rem }
+  .festival-note .festival-fold-title { display: block; margin-top: 0 }
   .mobile-fold:not(.is-open), .fold-heading .fold-title { display: none }
   .fold-heading .mobile-toggle { font-size: inherit; letter-spacing: inherit; line-height: 1.15; font-weight: inherit }
   .format-card .fold-heading { margin-bottom: 0 }
@@ -36,6 +37,7 @@
 @media (min-width: 761px) {
   .mobile-toggle { display: none }
 }
+@media (min-width: 761px) { .festival-note .festival-fold-title { display: none } }
 </style></head>
 <body>
 <header class="wrap top" id="accueil">
@@ -64,6 +66,7 @@
 <figure><img src="images/festival-fresque.webp" alt="Un participant au micro devant une fresque rouge, jaune et bleue" loading="lazy"></figure>
 </div>
 <div class="festival-note">
+<h3 class="festival-fold-title">À propos du Festival Amazonie</h3>
 <p>Porté par l’association Les Pas Mêlés, le Festival Amazonie est un événement culturel itinérant en Guyane. Il réunit des expositions, des fresques murales et des ateliers de danse, de peinture et de cinéma autour de l’insertion par l’art et la culture.</p>
 <h3>Ma couverture du festival</h3>
 <p>J’ai réalisé des capsules vidéo de quelques minutes pour les réseaux sociaux. Micro en main, je suis allé à la rencontre des personnes qui font vivre le festival pour leur donner la parole, montrer leurs créations et faire ressentir l’ambiance sur place.</p>
@@ -181,6 +184,12 @@
       toggle.setAttribute('aria-expanded', String(open));
       mark.textContent = open ? '−' : '+';
     });
+  }
+
+  const festival = document.querySelector('.festival-note');
+  if (festival) {
+    const [title, ...content] = festival.children;
+    addFold(title, content);
   }
 
   for (const card of document.querySelectorAll('.format-card, .resca, .brands article')) {
