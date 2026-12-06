@@ -15,12 +15,23 @@
   .hero h1 { font-size: clamp(2.4rem, 10.1vw, 4.25rem); letter-spacing: -.055em }
   .hero .lead { max-width: 24ch; font-size: 1.12rem }
   .section h2 { font-size: clamp(1.95rem, 8vw, 3.05rem); overflow-wrap: anywhere }
-  .format-card .desktop-format-title, .mobile-fold > h3 { display: none }
   .mobile-fold { margin-top: .75rem }
   .mobile-toggle { display: flex; align-items: center; justify-content: space-between; gap: .75rem; width: 100%; min-height: 2.85rem; padding: .6rem .8rem; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: .8rem; cursor: pointer; font: inherit; font-weight: 720; text-align: left }
   .format-card .mobile-toggle { border: 0; padding-inline: 0; font-size: 1.19rem; line-height: 1.2 }
   .mobile-toggle .toggle-mark { flex: 0 0 1.4rem; text-align: center; font-size: 1.3rem }
-  .mobile-toggle[aria-expanded="false"] + .mobile-fold { display: none }
+  .mobile-fold:not(.is-open), .fold-heading .fold-title { display: none }
+  .fold-heading .mobile-toggle { font-size: inherit; letter-spacing: inherit; line-height: 1.15; font-weight: inherit }
+  .format-card .fold-heading { margin-bottom: 0 }
+  #terrain .encounters, #projets .encounters { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row; overflow: visible; gap: .45rem; padding: 0 }
+  #terrain .encounters figure, #projets .encounters figure { border-radius: .65rem }
+  #terrain .gallery-controls, #projets .gallery-controls { display: none }
+  .brands article, .resca { display: grid; grid-template-columns: 2.85rem minmax(0, 1fr); align-items: start; gap: .65rem }
+  .brands img, .resca img { width: 100% }
+  .brands .fold-heading, .resca .fold-heading { margin-bottom: 0 }
+  .brands .mobile-toggle, .resca .mobile-toggle { font-size: 1.05rem }
+  .brands .card-action::after, .resca .card-action::after, .media .card-action::after { display: none }
+  .media .fold-heading, .profile .fold-heading { font-size: clamp(1.45rem, 6vw, 2rem); margin-bottom: .65rem }
+  .media .fold-heading .mobile-toggle, .profile .fold-heading .mobile-toggle { gap: .45rem }
 }
 @media (min-width: 761px) {
   .mobile-toggle { display: none }
@@ -137,12 +148,17 @@
 <script>
 (() => {
   let count = 0;
-  function addFold(nodes, label, title) {
-    if (!nodes.length) return;
-    const first = nodes[0];
+  function addFold(title, nodes) {
+    if (!title || !nodes.length) return;
     const panel = document.createElement('div');
     panel.className = 'mobile-fold';
     panel.id = 'mobile-fold-' + (++count);
+
+    const caption = document.createElement('span');
+    caption.className = 'fold-title';
+    const label = title.textContent;
+    caption.append(...title.childNodes);
+
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'mobile-toggle';
@@ -155,27 +171,30 @@
     mark.setAttribute('aria-hidden', 'true');
     mark.textContent = '+';
     toggle.append(text, mark);
-    first.before(toggle, panel);
+    title.classList.add('fold-heading');
+    title.append(caption, toggle);
+
+    nodes[0].before(panel);
     panel.append(...nodes);
-    if (title) {
-      title.classList.add('desktop-format-title');
-    }
     toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') === 'false';
+      const open = panel.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', String(open));
       mark.textContent = open ? '−' : '+';
     });
   }
-  for (const card of document.querySelectorAll('.format-card')) {
+
+  for (const card of document.querySelectorAll('.format-card, .resca, .brands article')) {
     const title = card.querySelector('h3');
-    addFold([...card.querySelectorAll('p')], title.textContent, title);
+    if (!title) continue;
+    const content = [];
+    for (let item = title.nextElementSibling; item; item = item.nextElementSibling) content.push(item);
+    addFold(title, content);
   }
-  const cover = document.querySelector('.festival-note h3');
-  if (cover?.nextElementSibling) addFold([cover, cover.nextElementSibling], cover.textContent);
-  const profile = [...document.querySelectorAll('.profile-copy p:not(.label)')];
-  addFold(profile.slice(1), 'Lire la suite du parcours');
-  const media = [...document.querySelectorAll('.media p:not(.label)')];
-  addFold(media.slice(1), 'En savoir plus sur le passage TV');
+
+  for (const section of document.querySelectorAll('.profile-copy, .media')) {
+    const title = section.querySelector('h2');
+    if (title) addFold(title, [...title.parentElement.querySelectorAll(':scope > p:not(.label)')]);
+  }
 })();
 </script></body>
 </html>
