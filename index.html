@@ -9,7 +9,23 @@
 <link rel="stylesheet" href="portfolio.css?v=3541223">
 <meta name="theme-color" content="#eff3ea">
 <script src="portfolio.js" defer></script>
-</head>
+<style>
+@media (max-width: 760px) {
+  main p:not(.label):not(.platforms) { text-align: left; font-size: 1.06rem; line-height: 1.58 }
+  .hero h1 { font-size: clamp(2.4rem, 10.1vw, 4.25rem); letter-spacing: -.055em }
+  .hero .lead { max-width: 24ch; font-size: 1.12rem }
+  .section h2 { font-size: clamp(1.95rem, 8vw, 3.05rem); overflow-wrap: anywhere }
+  .format-card .desktop-format-title, .mobile-fold > h3 { display: none }
+  .mobile-fold { margin-top: .75rem }
+  .mobile-toggle { display: flex; align-items: center; justify-content: space-between; gap: .75rem; width: 100%; min-height: 2.85rem; padding: .6rem .8rem; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: .8rem; cursor: pointer; font: inherit; font-weight: 720; text-align: left }
+  .format-card .mobile-toggle { border: 0; padding-inline: 0; font-size: 1.19rem; line-height: 1.2 }
+  .mobile-toggle .toggle-mark { flex: 0 0 1.4rem; text-align: center; font-size: 1.3rem }
+  .mobile-toggle[aria-expanded="false"] + .mobile-fold { display: none }
+}
+@media (min-width: 761px) {
+  .mobile-toggle { display: none }
+}
+</style></head>
 <body>
 <header class="wrap top" id="accueil">
 <a class="signature" href="#accueil">Giovanni Montout</a>
@@ -118,5 +134,48 @@
 <form method="dialog"><button class="close-photo" type="submit" aria-label="Fermer la photo">×</button></form>
 <img alt="">
 </dialog>
-</body>
+<script>
+(() => {
+  let count = 0;
+  function addFold(nodes, label, title) {
+    if (!nodes.length) return;
+    const first = nodes[0];
+    const panel = document.createElement('div');
+    panel.className = 'mobile-fold';
+    panel.id = 'mobile-fold-' + (++count);
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'mobile-toggle';
+    toggle.setAttribute('aria-controls', panel.id);
+    toggle.setAttribute('aria-expanded', 'false');
+    const text = document.createElement('span');
+    text.textContent = label;
+    const mark = document.createElement('span');
+    mark.className = 'toggle-mark';
+    mark.setAttribute('aria-hidden', 'true');
+    mark.textContent = '+';
+    toggle.append(text, mark);
+    first.before(toggle, panel);
+    panel.append(...nodes);
+    if (title) {
+      title.classList.add('desktop-format-title');
+    }
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'false';
+      toggle.setAttribute('aria-expanded', String(open));
+      mark.textContent = open ? '−' : '+';
+    });
+  }
+  for (const card of document.querySelectorAll('.format-card')) {
+    const title = card.querySelector('h3');
+    addFold([...card.querySelectorAll('p')], title.textContent, title);
+  }
+  const cover = document.querySelector('.festival-note h3');
+  if (cover?.nextElementSibling) addFold([cover, cover.nextElementSibling], cover.textContent);
+  const profile = [...document.querySelectorAll('.profile-copy p:not(.label)')];
+  addFold(profile.slice(1), 'Lire la suite du parcours');
+  const media = [...document.querySelectorAll('.media p:not(.label)')];
+  addFold(media.slice(1), 'En savoir plus sur le passage TV');
+})();
+</script></body>
 </html>
