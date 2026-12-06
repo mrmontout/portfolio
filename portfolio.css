@@ -154,3 +154,33 @@ main p:not(.label):not(.platforms) { text-align: justify; hyphens: auto; overflo
   .profile.reveal { transition: opacity .48s ease, transform .48s ease, background-color .24s ease }
   .closing .wrap.reveal { transition: opacity .48s ease, transform .48s ease, background-color .24s ease }
 }
+
+@media (max-width: 760px) {
+  body { font-size: 1.065rem; line-height: 1.6 }
+  .wrap { width: calc(100% - 1.25rem) }
+  main p:not(.label):not(.platforms) { text-align: start; hyphens: manual }
+  h1 { font-size: clamp(2.5rem, 11vw, 4.65rem); line-height: .98 }
+  h2 { font-size: clamp(1.95rem, 8.5vw, 3.2rem); line-height: 1.04; margin-bottom: 1rem }
+  h3 { font-size: clamp(1.25rem, 5vw, 1.55rem); line-height: 1.12 }
+  .label { font-size: .79rem; letter-spacing: .1em }
+  .section { padding: clamp(1.05rem, 4vw, 1.75rem); margin-block: 1rem }
+  .hero-copy { padding: 1.35rem .85rem 1.2rem }
+  .hero-copy .label { margin-bottom: .85rem }
+  .lead { font-size: 1.125rem; line-height: 1.45; margin-block: .9rem 1.1rem }
+  .hero-photo { min-height: clamp(16rem, 67vw, 25rem) }
+  .hero-photo figcaption { right: .65rem; left: .65rem; width: fit-content }
+  .dock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(27rem, calc(100% - 1rem)) }
+  .dock a { display: grid; place-items: center; min-height: 2.75rem; padding: .35rem .15rem; text-align: center; font-size: clamp(.74rem, 3.45vw, .9rem) }
+  .encounters { grid-auto-columns: min(84%, 21rem) }
+  .gallery-controls { justify-content: center }
+  .festival-note { margin-top: 1rem; padding-top: 1rem }
+  .format-grid { gap: .65rem }
+  .format-card { padding: .9rem 1rem }
+  .format-card h3 { margin-bottom: .45rem }
+  .brands article, .resca { flex-direction: column; gap: .65rem }
+  .brands img, .resca img { width: 3.6rem }
+  .profile > img { aspect-ratio: 16/10 }
+  .profile-copy p + p, .media p + p { margin-top: 1rem }
+  .contact-links { display: grid; justify-items: start; gap: .15rem }
+  footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)) }
+}
