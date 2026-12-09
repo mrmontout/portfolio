@@ -24,9 +24,9 @@
   .mobile-fold:not(.is-open), .fold-heading .fold-title { display: none }
   .fold-heading .mobile-toggle { font-size: inherit; letter-spacing: inherit; line-height: 1.15; font-weight: inherit }
   .format-card .fold-heading { margin-bottom: 0 }
-  #terrain .encounters, #projets .encounters { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row; overflow: visible; gap: .45rem; padding: 0 }
+  #terrain .encounters, #resca .encounters, #projets .encounters { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row; overflow: visible; gap: .45rem; padding: 0 }
   #terrain .encounters figure, #projets .encounters figure { border-radius: .65rem }
-  #terrain .gallery-controls, #projets .gallery-controls { display: none }
+  #terrain .gallery-controls, #resca .gallery-controls, #projets .gallery-controls { display: none }
   .brands article, .resca { display: grid; grid-template-columns: 2.85rem minmax(0, 1fr); align-items: start; gap: .65rem }
   .brands img, .resca img { width: 100% }
   .brands .fold-heading, .resca .fold-heading { margin-bottom: 0 }
@@ -39,14 +39,17 @@
   .mobile-toggle { display: none }
 }
 @media (min-width: 761px) { .festival-note .festival-fold-title { display: none } }
-#projets .podcast-gallery { margin-top: clamp(1.75rem, 5vw, 3.5rem) }
 #projets .podcast-card { grid-column: 1 / -1 }
-#projets .resca > img { border-radius: .35rem; object-fit: contain }
-.travel-section { margin-block: clamp(2rem, 6vw, 4.5rem); padding-block: clamp(1.25rem, 4vw, 2.5rem); border-block: 1px solid #d5dfd0 }
-.travel-section > h3 { font-size: clamp(1.65rem, 4vw, 2.65rem); line-height: 1.1 }
-.travel-section .format-grid { margin-top: 1.25rem }
-.travel-section h4 { margin: 0 0 .6rem; font-size: 1.15rem; line-height: 1.25 }
-.travel-section .travel-languages { font-size: 1.1rem; line-height: 1.45 }
+#resca .resca > img { border-radius: .35rem; object-fit: contain }
+.travel-section { background: #f8f2e7; color: #172820 }
+.travel-section > p, .travel-section .travel-details p { text-align: left; hyphens: none }
+.travel-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-top: 1.25rem }
+.travel-details article { padding: clamp(1rem, 3vw, 1.65rem); background: #fffcf6; border: 1px solid #ded9ce; border-radius: 1.2rem }
+.travel-details article:first-child { grid-column: 1 / -1; background: #e7efe4; border-color: #d3dfd1 }
+.travel-details h3 { margin: 0 0 .55rem; font-size: clamp(1.1rem, 2.4vw, 1.45rem); line-height: 1.2 }
+.travel-languages { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; margin: .85rem 0 }
+.travel-languages li { padding: .3rem .8rem; border-radius: 999px; background: #234d3a; color: #fff; font-weight: 700 }
+@media (max-width: 700px) { .travel-details { grid-template-columns: 1fr } }
 </style></head>
 <body>
 <header class="wrap top" id="accueil">
@@ -98,7 +101,7 @@
 </article>
 </div>
 </div></section>
-<section class="wrap section" id="projets">
+<section class="wrap section" id="resca" aria-labelledby="titre-resca">
 <p class="label">Vidéo et podcast</p><h2>Des rencontres en extérieur</h2>
 <div class="encounters" aria-labelledby="titre-resca">
 <figure><img src="images/resca-carnaval-rouge.webp" alt="Scène du carnaval de Martinique dans une lumière rouge" loading="lazy"></figure>
@@ -114,25 +117,28 @@
 </div>
 </article>
 
-<section class="travel-section" id="voyage" aria-labelledby="titre-voyage">
-<h3 id="titre-voyage">Je voyage avec mon micro</h3>
+</section>
+
+<section class="wrap section travel-section" id="voyage" aria-labelledby="titre-voyage">
+<h2 id="titre-voyage">Je voyage avec mon micro</h2>
 <p>J’aime découvrir un territoire en allant à la rencontre de celles et ceux qui y vivent.</p>
-<div class="format-grid">
-<article class="format-card">
-<h4>Des interviews en plusieurs langues</h4>
-<p class="travel-languages"><strong>Français · Anglais · Espagnol · Portugais</strong></p>
+<div class="travel-details">
+<article>
+<h3>Des interviews en plusieurs langues</h3>
+<ul class="travel-languages"><li>Français</li><li>Anglais</li><li>Espagnol</li><li>Portugais</li></ul>
 <p>J’échange aussi dans différents créoles, selon les personnes que je rencontre.</p>
 </article>
-<article class="format-card">
-<h4>De la spontanéité sur le terrain</h4>
+<article>
+<h3>De la spontanéité sur le terrain</h3>
 <p>J’aime aller vers les gens, recueillir une réaction sur le vif ou prendre le temps de préparer un entretien plus long. J’adapte mes questions à la personne et à ce qui se passe sur place.</p>
 </article>
-<article class="format-card">
-<h4>Des déplacements selon le projet</h4>
+<article>
+<h3>Des déplacements selon le projet</h3>
 <p>Basé en Guyane, je peux me déplacer en Martinique, dans la Caraïbe et au-delà pour couvrir un événement ou réaliser une série d’entretiens.</p>
 </article>
 </div>
 </section>
+<section class="wrap section" id="projets" aria-labelledby="titre-podcasts">
 <div class="encounters podcast-gallery" aria-labelledby="titre-podcasts">
 <figure><img src="images/xnt-guyane-rencontre.webp" alt="Giovanni Montout et son invité en extérieur, avec le drapeau de la Guyane" loading="lazy"></figure>
 <figure><img src="images/xnt-jamaique.webp" alt="Giovanni et son invitée assis près d’une cascade, avec le drapeau de la Jamaïque" loading="lazy"></figure>
