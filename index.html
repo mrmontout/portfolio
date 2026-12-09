@@ -41,21 +41,21 @@
 @media (min-width: 761px) { .festival-note .festival-fold-title { display: none } }
 #projets .brands > article { grid-column: 1 / -1 }
 #resca .resca > img { border-radius: .35rem; object-fit: contain }
-.travel-section { background: #f8f2e7; color: #172820 }
-.travel-section > p, .travel-section .travel-details p { text-align: left; hyphens: none }
-.travel-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-top: 1.25rem }
-.travel-details article { padding: clamp(1rem, 3vw, 1.65rem); background: #fffcf6; border: 1px solid #ded9ce; border-radius: 1.2rem }
-.travel-details article:first-child { grid-column: 1 / -1; background: #e7efe4; border-color: #d3dfd1 }
-.travel-details h3 { margin: 0 0 .55rem; font-size: clamp(1.1rem, 2.4vw, 1.45rem); line-height: 1.2 }
 .travel-languages { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; margin: .85rem 0 }
-.travel-languages li { padding: .3rem .8rem; border-radius: 999px; background: #234d3a; color: #fff; font-weight: 700 }
-@media (max-width: 700px) { .travel-details { grid-template-columns: 1fr } }
+.travel-languages li { padding: .3rem .8rem; border-radius: 999px; background: #dcecb4; color: #193e2f; font-weight: 700 }
 @media (prefers-reduced-motion: no-preference) {
-  .travel-section.is-in-view .travel-details article { animation: travel-enter .55s ease-out both }
-  .travel-section.is-in-view .travel-details article:nth-child(2) { animation-delay: .12s }
-  .travel-section.is-in-view .travel-details article:nth-child(3) { animation-delay: .24s }
+  .travel-section.is-in-view .format-card { animation: travel-enter .55s ease-out both }
+  .travel-section.is-in-view .format-card:nth-child(2) { animation-delay: .12s }
+  .travel-section.is-in-view .format-card:nth-child(3) { animation-delay: .24s }
   .travel-languages li { transition: transform .2s ease, background-color .2s ease }
-  .travel-languages li:hover { transform: translateY(-3px); background-color: #32674d }
+  .travel-languages li:hover { transform: translateY(-3px); background-color: #fff }
+  @media (min-width: 701px) {
+    .travel-section.is-in-view .travel-languages li { animation: travel-enter .4s ease-out backwards }
+  }
+  .travel-section .is-open .travel-languages li { animation: travel-enter .4s ease-out backwards }
+  .travel-section .travel-languages li:nth-child(2) { animation-delay: .07s }
+  .travel-section .travel-languages li:nth-child(3) { animation-delay: .14s }
+  .travel-section .travel-languages li:nth-child(4) { animation-delay: .21s }
   @keyframes travel-enter {
     from { opacity: 0; transform: translateY(14px) }
     to { opacity: 1; transform: translateY(0) }
@@ -113,7 +113,7 @@
 </div>
 </div></section>
 <section class="wrap section" id="resca" aria-labelledby="titre-resca">
-<p class="label">Réseaux sociaux</p>
+<p class="label">Réseaux sociaux · Collab</p>
 <h2>Des micro-trottoirs</h2>
 <div class="encounters" aria-labelledby="titre-resca">
 <figure><img src="images/resca-carnaval-rouge.webp" alt="Scène du carnaval de Martinique dans une lumière rouge" loading="lazy"></figure>
@@ -123,7 +123,7 @@
 <article class="resca">
 <img src="images/resca-brand.webp" alt="" width="719" height="250" loading="lazy">
 <div>
-<h3 id="titre-resca">RESCA Brand — Micro-trottoirs sur le terrain</h3>
+<h3 id="titre-resca">RESCA Brand</h3>
 <p>J’ai rejoint le réseau de créateurs de RESCA Brand en janvier 2025. Avec RESCA, j’ai réalisé des micro-trottoirs au Brésil, au carnaval de Martinique et au Tour des Yoles. Cette collaboration m’a donné l’occasion de tourner dans des contextes très différents et d’aller chercher des réactions spontanées, micro en main, au cœur des événements.</p>
 <p class="platforms"><a class="button card-action" href="https://www.brand.resca.fr/medias-createurs/">Découvrir le réseau RESCA Brand</a></p>
 </div>
@@ -131,25 +131,26 @@
 
 </section>
 
-<section class="wrap section travel-section" id="voyage" aria-labelledby="titre-voyage">
-<p class="label">Voyages</p>
+<section class="formats travel-section" id="voyage" aria-labelledby="titre-voyage">
+<div class="wrap section">
+<p class="label">Voyages · Interview</p>
 <h2 id="titre-voyage">Je voyage avec mon micro</h2>
-<div class="travel-details">
-<article>
+<div class="format-grid">
+<article class="format-card">
 <h3>Des interviews en plusieurs langues</h3>
 <ul class="travel-languages"><li>Français</li><li>Anglais</li><li>Espagnol</li><li>Portugais</li></ul>
 <p>J’échange aussi dans différents créoles, selon les personnes que je rencontre.</p>
 </article>
-<article>
+<article class="format-card">
 <h3>De la spontanéité sur le terrain</h3>
 <p>J’aime aller vers les gens, recueillir une réaction sur le vif ou prendre le temps de préparer un entretien plus long. J’adapte mes questions à la personne et à ce qui se passe sur place.</p>
 </article>
-<article>
+<article class="format-card">
 <h3>Des déplacements selon le projet</h3>
 <p>Basé en Guyane, je peux me déplacer en Martinique, dans la Caraïbe et au-delà pour couvrir un événement ou réaliser une série d’entretiens.</p>
 </article>
 </div>
-</section>
+</div></section>
 <section class="wrap section" id="projets" aria-labelledby="titre-podcasts">
 <p class="label">Podcast · Audio</p>
 <h2>Des rencontres en extérieur</h2>
