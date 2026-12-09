@@ -42,7 +42,7 @@
 #projets .brands > article { grid-column: 1 / -1 }
 #resca .resca > img { border-radius: .35rem; object-fit: contain }
 .travel-languages { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; margin: .85rem 0 }
-.travel-languages li { padding: .3rem .8rem; border-radius: 999px; background: #dcecb4; color: #193e2f; font-weight: 700 }
+.travel-languages li { padding: .16rem .52rem; border-radius: 999px; background: #dcecb4; color: #193e2f; font-size: .82rem; font-weight: 600 }
 @media (prefers-reduced-motion: no-preference) {
   .travel-section.is-in-view .format-card { animation: travel-enter .55s ease-out both }
   .travel-section.is-in-view .format-card:nth-child(2) { animation-delay: .12s }
@@ -70,6 +70,13 @@
 .festival-poster { width: clamp(3rem, 7.5vw, 5.5rem); height: auto; border-radius: .65rem }
 .festival-link { margin-top: .9rem }
 @media (max-width: 760px) { .festival-intro { gap: .65rem } .festival-link { max-width: 100%; white-space: normal } }
+@media (hover: hover) {
+  .festival-intro:hover { background-color: #e2eedf; border-color: #adc8af }
+}
+.festival-intro:focus-within { background-color: #e2eedf; border-color: #adc8af }
+@media (prefers-reduced-motion: no-preference) {
+  .festival-intro { transition: background-color .25s ease, border-color .25s ease }
+}
 </style><link rel="icon" type="image/webp" href="images/cbnx.webp">
 </head>
 <body>
