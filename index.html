@@ -39,6 +39,9 @@
   .mobile-toggle { display: none }
 }
 @media (min-width: 761px) { .festival-note .festival-fold-title { display: none } }
+#projets .podcast-gallery { margin-top: clamp(1.75rem, 5vw, 3.5rem) }
+#projets .podcast-card { grid-column: 1 / -1 }
+#projets .resca > img { border-radius: .35rem; object-fit: contain }
 </style></head>
 <body>
 <header class="wrap top" id="accueil">
@@ -92,24 +95,36 @@
 </div></section>
 <section class="wrap section" id="projets">
 <p class="label">Vidéo et podcast</p><h2>Des rencontres en extérieur</h2>
-<div class="encounters">
-<figure><img src="images/berge.webp" alt="Échange au micro au bord de l’eau" loading="lazy"></figure>
-<figure><img src="images/cascade.webp" alt="Giovanni échange avec un invité au pied d’une cascade" loading="lazy"></figure>
-<figure><img src="images/littoral.webp" alt="Giovanni et une invitée tenant son micro sur le littoral" loading="lazy"></figure>
+<div class="encounters" aria-labelledby="titre-resca">
+<figure><img src="images/resca-portrait.webp" alt="Giovanni Montout, micro en main, avec le logo RESCA" loading="lazy"></figure>
+<figure><img src="images/resca-bresil.webp" alt="Micro-trottoir sur une plage au Brésil" loading="lazy"></figure>
+<figure><img src="images/resca-tour-des-yoles.webp" alt="Micro-trottoir au Tour des Yoles en Martinique" loading="lazy"></figure>
 </div>
 <article class="resca">
-<img src="images/resca-culture.webp" alt="Logo RESCA Culture" width="72" height="72" loading="lazy">
+<img src="images/resca-brand.webp" alt="" width="719" height="250" loading="lazy">
 <div>
-<h3>RESCA Brand</h3>
-<p>En janvier 2025, j’ai rejoint le réseau de créateurs de RESCA Brand, l’agence du média RESCA qui met en relation des créateurs de contenu et des marques.</p>
+<h3 id="titre-resca">RESCA Brand — Micro-trottoirs sur le terrain</h3>
+<p>J’ai rejoint le réseau de créateurs de RESCA Brand en janvier 2025. Avec RESCA, j’ai réalisé des micro-trottoirs au Brésil, au carnaval de Martinique et au Tour des Yoles. Cette collaboration m’a donné l’occasion de tourner dans des contextes très différents et d’aller chercher des réactions spontanées, micro en main, au cœur des événements.</p>
 <p class="platforms"><a class="button card-action" href="https://www.brand.resca.fr/medias-createurs/">Découvrir le réseau RESCA Brand</a></p>
 </div>
 </article>
+
+<div class="encounters podcast-gallery" aria-labelledby="titre-podcasts">
+<figure><img src="images/berge.webp" alt="Primate à Plume en conversation au bord de l’eau" loading="lazy"></figure>
+<figure><img src="images/xnt-guyane.webp" alt="Conversation en extérieur en Guyane" loading="lazy"></figure>
+<figure><img src="images/xnt-bresil.webp" alt="Conversation autour d’un repas au Brésil" loading="lazy"></figure>
+</div>
 <div class="brands">
-<article><img src="images/pcbn.webp" alt="" width="96" height="96" loading="lazy"><div><h3>Pensées Caribéennes / Xplore’n Talk</h3>
-<p>Deux formats dans un même podcast. Pensées Caribéennes rend accessibles des ouvrages et des idées sur la Caraïbe. Xplore’n Talk part à la rencontre de passionnés, micro en main et en pleine nature.</p>
-<p class="platforms">Disponible sur Spotify, Apple Podcasts et d’autres plateformes.</p>
-<a class="button card-action" href="https://linktr.ee/cbnxplore?utm_source=linktree_profile_share&amp;ltsid=e67225e6-afbd-4211-be2b-b444bdfb3319">Écouter le podcast</a></div></article>
+<article class="podcast-card">
+<img src="images/pcbn.webp" alt="" width="96" height="96" loading="lazy">
+<div>
+<h3 id="titre-podcasts">Xplore’n Talk &amp; Pensées Caribéennes</h3>
+<p>J’ai créé <em>Xplore’n Talk</em> et <em>Pensées Caribéennes</em> parce que j’avais envie de prendre le temps d’écouter celles et ceux qui font vibrer la Caraïbe, tout en partageant ma passion pour la culture caribéenne. Ces deux formats me tiennent à cœur. J’y cherche des conversations sincères, où mes invités peuvent raconter leur parcours avec leurs propres mots, parler de ce qui les anime et partager leur regard sur nos cultures.</p>
+<p>Je développe ces formats au sein de CBN Xplore. Ma collaboration avec RESCA m’a aussi permis de partager certains de ces contenus sur leurs réseaux.</p>
+<p class="platforms"><strong>À écouter sur Spotify, Apple Podcasts et d’autres plateformes d’écoute.</strong></p>
+<a class="button card-action" href="https://linktr.ee/cbnxplore?utm_source=linktree_profile_share&amp;ltsid=e67225e6-afbd-4211-be2b-b444bdfb3319">Écouter le podcast</a>
+</div>
+</article>
 <article><img src="images/cbnx.webp" alt="" width="96" height="96" loading="lazy"><div><h3>CBN Xplore</h3><p>CBN Xplore est le média indépendant que je développe sous forme associative.</p><p class="platforms"><a class="button card-action" href="https://www.helloasso.com/associations/cbn-xplore">Découvrir l’association sur HelloAsso</a></p></div></article>
 </div>
 </section>
